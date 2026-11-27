@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEXUS — o primeiro programa depois de formatar</title>
+  <meta name="description" content="Otimizador honesto para Windows e jogos: diagnostica antes de mexer, mede o FPS antes e depois e desfaz tudo com um clique. Beta gratuito para testadores.">
+  <meta name="theme-color" content="#0A0E14">
+  <meta property="og:title" content="NEXUS — o primeiro programa depois de formatar">
+  <meta property="og:description" content="Diagnostica antes de mexer, mede o FPS de verdade e desfaz tudo. Beta para Windows 10 e 11.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/ChakraPetch-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Inter.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38E1FF"/><stop offset="1" stop-color="#7A6BFF"/></linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38E1FF"/><stop offset="1" stop-color="#7A6BFF"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M12,2 L20.5,7 L20.5,17 L12,22 L3.5,17 L3.5,7 Z M12,7 L12,17 M7.5,9.5 L16.5,14.5 M16.5,9.5 L7.5,14.5" fill="none" stroke="url(#brandGrad)" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M6 8h12l2 9-4 0-2-3h-4l-2 3-4 0zM9 11v3M7.5 12.5h3M15.5 12h.01M17 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+    <symbol id="i-broom" viewBox="0 0 24 24"><path d="M5 20h14M7 20l2-7h6l2 7M12 13V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 10 10"><path d="M1.5 5.2 4 7.5 8.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-no" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2 2 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="read-progress" aria-hidden="true"><i data-progress></i></div>
+<header class="site-head" data-head>
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="NEXUS, início">
+      <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+      NEXUS <span class="brand-tag">BETA</span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#perguntas">Perguntas</a>
+      <a class="btn btn-ghost" href="#baixar">Baixar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- ============ TOPO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow enter">Otimizador para Windows e jogos</span>
+        <h1 class="display" data-split>O primeiro programa depois de <span class="accent">formatar.</span></h1>
+        <p class="lede enter">O NEXUS examina seu Windows, mostra o que está atrapalhando seus jogos e corrige <strong>só o que faz diferença</strong>. Mede o FPS antes e depois. E desfaz tudo com um clique.</p>
+        <div class="hero-cta enter" style="--d:120ms">
+          <a class="btn btn-primary" href="#baixar" data-download-link>
+            Baixar o beta
+            <span class="btn-meta" data-version>v1.0.0-beta</span>
+            <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+        </div>
+        <div class="hero-note enter" style="--d:120ms">
+          <span>Windows 10 e 11</span><span>Gratuito no beta</span><span>Tudo reversível</span>
+        </div>
+      </div>
+
+      <div class="hero-visual enter-lead" style="--d:200ms">
+        <div class="tilt" data-tilt>
+        <div class="app" data-preview role="img" aria-label="Prévia do NEXUS: o diagnóstico encontra 3 itens, um é corrigido e a nota sobe de 62 para 78.">
+          <div class="app-bar">
+            <span class="app-bar-title"><svg aria-hidden="true"><use href="#logo"/></svg>NEXUS</span>
+            <span class="app-win" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="app-body">
+            <div class="app-rail" aria-hidden="true">
+              <span class="on"><svg><use href="#i-home"/></svg></span>
+              <span><svg><use href="#i-bolt"/></svg></span>
+              <span><svg><use href="#i-game"/></svg></span>
+              <span><svg><use href="#i-chart"/></svg></span>
+              <span><svg><use href="#i-broom"/></svg></span>
+              <span><svg><use href="#i-hist"/></svg></span>
+            </div>
+            <div class="app-main">
+              <div class="app-head"><b>Painel</b><small data-p-state>Diagnóstico concluído</small></div>
+              <div class="app-cols">
+                <div class="card">
+                  <div class="card-label">Nota do PC <em>0–100</em></div>
+                  <div class="score">
+                    <div class="ring" data-p-ring style="--p:.78">
+                      <svg viewBox="0 0 110 110" aria-hidden="true"><circle class="track" cx="55" cy="55" r="46"/><circle class="val" cx="55" cy="55" r="46"/></svg>
+                      <div class="ring-num"><b data-p-score>78</b><small>DE 100</small></div>
+                    </div>
+                  </div>
+                  <div class="mini-bars" aria-hidden="true">
+                    <div class="mini-bar"><span>CPU</span><i style="--v:.22"></i><b>22%</b></div>
+                    <div class="mini-bar"><span>GPU</span><i style="--v:.08"></i><b>8%</b></div>
+                    <div class="mini-bar"><span>RAM</span><i style="--v:.41"></i><b>41%</b></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-label">O que verificamos <em>12 itens</em></div>
+                  <ul class="checks" data-p-checks>
+                    <li class="check" data-s="ok" data-fixable><i class="dot"></i><span>Timer do Windows forçado</span><b class="fix">Corrigir</b></li>
+                    <li class="check" data-s="warn"><i class="dot"></i><span>Controle de rede fora do padrão</span><b class="fix">Corrigir</b></li>
+                    <li class="check" data-s="warn"><i class="dot"></i><span>Gravação em segundo plano</span><b class="fix">Corrigir</b></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Plano de energia</span></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Memória em canal duplo</span></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Driver de vídeo</span></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Espaço em disco</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="preview-replay" type="button" data-p-replay>↻ Repetir</button>
+        </div>
+        </div>
+        <p class="hero-visual-cap">Prévia da tela inicial · valores de exemplo</p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#como-funciona" aria-label="Rolar para Como funciona"><span>Role</span><i></i></a>
+  </section>
+
+  <!-- ============ FAIXA: o que é verificado ============ -->
+  <div class="ticker" aria-label="Alguns dos itens que o NEXUS verifica">
+    <div class="ticker-track">
+      <ul class="ticker-list">
+        <li><i class="ok"></i>Plano de energia</li><li><i class="warn"></i>Timer do Windows</li><li><i class="ok"></i>Game DVR</li>
+        <li><i class="ok"></i>HAGS</li><li><i class="warn"></i>Controle de rede</li><li><i class="ok"></i>TRIM do SSD</li>
+        <li><i class="ok"></i>Arquivo de paginação</li><li><i class="crit"></i>Memória em canal único</li><li><i class="ok"></i>Driver de vídeo</li>
+        <li><i class="ok"></i>Ryzen X3D</li><li><i class="ok"></i>Windows Update</li><li><i class="warn"></i>Apps de inicialização</li>
+        <li><i class="ok"></i>Polling do mouse</li><li><i class="ok"></i>Espaço em disco</li>
+      </ul>
+      <ul class="ticker-list" aria-hidden="true">
+        <li><i class="ok"></i>Plano de energia</li><li><i class="warn"></i>Timer do Windows</li><li><i class="ok"></i>Game DVR</li>
+        <li><i class="ok"></i>HAGS</li><li><i class="warn"></i>Controle de rede</li><li><i class="ok"></i>TRIM do SSD</li>
+        <li><i class="ok"></i>Arquivo de paginação</li><li><i class="crit"></i>Memória em canal único</li><li><i class="ok"></i>Driver de vídeo</li>
+        <li><i class="ok"></i>Ryzen X3D</li><li><i class="ok"></i>Windows Update</li><li><i class="warn"></i>Apps de inicialização</li>
+        <li><i class="ok"></i>Polling do mouse</li><li><i class="ok"></i>Espaço em disco</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ PROMESSA ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">A promessa</span>
+        <h2 class="h2" data-split>Resultado, sem firula.</h2>
+      </div>
+      <div class="promise-grid reveal" data-reveal>
+        <article class="promise" data-spot>
+          <span class="promise-n">01</span>
+          <h3 class="h3">Diagnostica antes de mexer</h3>
+          <p class="body">Memória, plano de energia, driver, espaço em disco e os estragos que outros otimizadores deixaram. Você vê o que está errado, e por quê, antes de qualquer mudança.</p>
+        </article>
+        <article class="promise" data-spot style="--d:120ms">
+          <span class="promise-n">02</span>
+          <h3 class="h3">Tudo pode ser desfeito</h3>
+          <p class="body">Ponto de restauração antes de otimizar, histórico de cada ajuste e um botão de desfazer tudo. Nada fica preso no seu Windows.</p>
+        </article>
+        <article class="promise" data-spot style="--d:220ms">
+          <span class="promise-n">03</span>
+          <h3 class="h3">Mede o FPS de verdade</h3>
+          <p class="body">O Modo Prova grava o jogo antes e depois e mostra a média e o 1% low. Se a diferença couber na variação normal, ele diz que não mudou.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FUNCIONA ============ -->
+  <section class="section" id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2 class="h2" data-split>Cinco telas. Nenhuma adivinhação.</h2>
+      </div>
+
+      <div class="journey" data-journey>
+        <div class="steps">
+          <article class="step is-active" data-step="0">
+            <span class="step-n">01 — Diagnóstico</span>
+            <h3 class="h3">Uma nota que explica a si mesma.</h3>
+            <p class="body">Abra e espere alguns segundos. A nota de 0 a 100 mostra o quanto o seu PC está pronto para jogar, e cada item verificado diz o que encontrou.</p>
+            <figure>
+              <div class="app"><div class="app-main" data-screen-src="0">
+                <div class="app-head"><b>Diagnóstico</b><small>12 itens</small></div>
+                <div class="app-cols">
+                  <div class="card"><div class="card-label">Nota do PC</div>
+                    <div class="score"><div class="ring" style="--p:.62"><svg viewBox="0 0 110 110" aria-hidden="true"><circle class="track" cx="55" cy="55" r="46"/><circle class="val" cx="55" cy="55" r="46"/></svg><div class="ring-num"><b>62</b><small>DE 100</small></div></div></div>
+                  </div>
+                  <div class="card"><div class="card-label">Atenção</div>
+                    <ul class="checks">
+                      <li class="check" data-s="crit"><i class="dot"></i><span>Memória em canal único</span><b class="fix">Ver guia</b></li>
+                      <li class="check" data-s="warn"><i class="dot"></i><span>Timer do Windows forçado</span><b class="fix">Corrigir</b></li>
+                      <li class="check" data-s="warn"><i class="dot"></i><span>Gravação em segundo plano</span><b class="fix">Corrigir</b></li>
+                      <li class="check" data-s="ok"><i class="dot"></i><span>Plano de energia</span></li>
+                      <li class="check" data-s="ok"><i class="dot"></i><span>Driver de vídeo</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div></div>
+            </figure>
+          </article>
+
+          <article class="step" data-step="1">
+            <span class="step-n">02 — Corrigir</span>
+            <h3 class="h3">Um botão por problema. Ou todos de uma vez.</h3>
+            <p class="body">Cada item tem o seu <strong>Corrigir</strong>. O <strong>Otimizar</strong> aplica o pacote recomendado inteiro, criando um ponto de restauração antes de mudar qualquer coisa.</p>
+            <figure>
+              <div class="app"><div class="app-main" data-screen-src="1">
+                <div class="app-head"><b>Otimizar</b><small>perfil equilibrado</small></div>
+                <div class="toast"><i class="dot" style="width:8px;height:8px;background:var(--ok)"></i>Ponto de restauração criado: "NEXUS — antes da otimização"</div>
+                <div class="card"><div class="card-label">Aplicados <em>19 de 20</em></div>
+                  <ul class="checks">
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Gravação de jogos (Game DVR) desligada</span><b class="done">OK</b></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Modo de Jogo ligado</span><b class="done">OK</b></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Telemetria reduzida</span><b class="done">OK</b></li>
+                    <li class="check" data-s="ok"><i class="dot"></i><span>Anúncios e sugestões desligados</span><b class="done">OK</b></li>
+                    <li class="check" data-s="warn"><i class="dot"></i><span>Widgets: bloqueado pelo Windows</span><b class="done" style="color:var(--warn)">NADA MUDOU</b></li>
+                  </ul>
+                </div>
+                <div class="row-actions"><span class="ui-btn">Desfazer esta otimização</span><span class="ui-btn primary">Reiniciar agora</span></div>
+              </div></div>
+            </figure>
+          </article>
+
+          <article class="step" data-step="2">
+            <span class="step-n">03 — Modo Prova</span>
+            <h3 class="h3">Antes e depois, medido no jogo.</h3>
+            <p class="body">Jogue um minuto, otimize, jogue de novo. O NEXUS conta os quadros direto do Windows e compara a diferença com a variação normal do jogo. Ganho pequeno demais aparece como <strong>sem diferença</strong>.</p>
+            <figure>
+              <div class="app"><div class="app-main" data-screen-src="2">
+                <div class="app-head"><b>Modo Prova · CS2</b><span class="tag-ex">exemplo</span></div>
+                <div class="card"><div class="card-label">FPS médio</div>
+                  <div class="proof">
+                    <div class="proof-row"><span>Antes</span><i style="--v:.71"></i><b>212</b></div>
+                    <div class="proof-row after"><span>Depois</span><i style="--v:.79"></i><b>236</b></div>
+                  </div>
+                </div>
+                <div class="card"><div class="card-label">1% low (as travadinhas)</div>
+                  <div class="proof">
+                    <div class="proof-row"><span>Antes</span><i style="--v:.47"></i><b>141</b></div>
+                    <div class="proof-row after"><span>Depois</span><i style="--v:.56"></i><b>168</b></div>
+                  </div>
+                </div>
+                <div class="verdict">■ Melhorou mais que o dobro da variação normal entre partidas.</div>
+              </div></div>
+            </figure>
+          </article>
+
+          <article class="step" data-step="3">
+            <span class="step-n">04 — Jogos</span>
+            <h3 class="h3">Ajustes que custam FPS de verdade.</h3>
+            <p class="body">Preset competitivo do CS2 com backup do seu arquivo de vídeo, perfis do driver NVIDIA aplicados sozinhos e guia passo a passo para AMD, Valorant e Fortnite. Sempre com o jogo fechado.</p>
+            <figure>
+              <div class="app"><div class="app-main" data-screen-src="3">
+                <div class="app-head"><b>Jogos · CS2</b><small>backup feito</small></div>
+                <div class="card"><div class="card-label">Preset competitivo</div>
+                  <table class="preset">
+                    <thead><tr><th>Ajuste</th><th>Agora</th><th>Fica</th></tr></thead>
+                    <tbody>
+                      <tr><td>Taxa de atualização</td><td>60 Hz</td><td>144 Hz</td></tr>
+                      <tr><td>Anti-aliasing</td><td>MSAA 4x</td><td>CMAA2</td></tr>
+                      <tr><td>Sombras globais</td><td>Muito alto</td><td>Médio</td></tr>
+                      <tr><td>Detalhe de partículas</td><td>Alto</td><td>Baixo</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="row-actions"><span class="ui-btn primary">Aplicar com backup</span><span class="ui-btn">Desfazer</span></div>
+              </div></div>
+            </figure>
+          </article>
+
+          <article class="step" data-step="4">
+            <span class="step-n">05 — Limpeza</span>
+            <h3 class="h3">Espaço de volta, sem susto.</h3>
+            <p class="body">Arquivos temporários com prévia do que vai sair antes de apagar, e 44 apps que vêm de fábrica para remover. A Loja, o Xbox e a Calculadora nunca entram na lista, e o que sai pode ser reinstalado.</p>
+            <figure>
+              <div class="app"><div class="app-main" data-screen-src="4">
+                <div class="app-head"><b>Limpeza</b><small>prévia</small></div>
+                <div class="card"><div class="card-label">Pode sair <em>3,2 GB</em></div>
+                  <ul class="clean">
+                    <li><i class="box on"></i><span>Temporários do Windows</span><b>1,4 GB</b></li>
+                    <li><i class="box on"></i><span>Cache de atualizações</span><b>1,1 GB</b></li>
+                    <li><i class="box on"></i><span>Cache de shaders</span><b>520 MB</b></li>
+                    <li><i class="box on"></i><span>Lixeira</span><b>180 MB</b></li>
+                    <li><i class="box"></i><span>Downloads antigos</span><b>não marcado</b></li>
+                  </ul>
+                </div>
+                <div class="row-actions"><span class="ui-btn primary">Limpar 3,2 GB</span><span class="ui-btn">Ver arquivos</span></div>
+              </div></div>
+            </figure>
+          </article>
+        </div>
+
+        <div class="stage" aria-hidden="true" data-stage>
+          <div class="stage-meta">
+            <span class="stage-count mono"><b data-stage-num>01</b> / 05</span>
+            <span class="stage-bars" data-stage-bars><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="stage-fit" data-stage-fit>
+            <div class="app stage-app">
+              <div class="app-bar">
+                <span class="app-bar-title"><svg><use href="#logo"/></svg>NEXUS</span>
+                <span class="app-win"><i></i><i></i><i></i></span>
+              </div>
+              <div class="app-body">
+                <div class="app-rail" data-stage-rail>
+                  <i class="rail-ind" data-rail-ind></i>
+                  <span class="on"><svg><use href="#i-home"/></svg></span>
+                  <span><svg><use href="#i-bolt"/></svg></span>
+                  <span><svg><use href="#i-chart"/></svg></span>
+                  <span><svg><use href="#i-game"/></svg></span>
+                  <span><svg><use href="#i-broom"/></svg></span>
+                  <span><svg><use href="#i-hist"/></svg></span>
+                </div>
+                <div class="stage-screens" data-stage-screens></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEGURANÇA ============ -->
+  <section class="section" id="seguranca">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Segurança</span>
+        <h2 class="h2" data-split>Agressivo no resultado.<br>Cuidadoso com o seu PC.</h2>
+      </div>
+      <div class="safety">
+        <div>
+          <h3 class="h3"><span class="mark yes"><svg><use href="#i-yes"/></svg></span>O que o NEXUS faz</h3>
+          <ul class="list">
+            <li><span class="mark yes"><svg><use href="#i-yes"/></svg></span><span><b>Cria um ponto de restauração</b>antes de qualquer otimização.</span></li>
+            <li><span class="mark yes"><svg><use href="#i-yes"/></svg></span><span><b>Guarda o valor original de cada ajuste</b>e mostra tudo no Histórico, com desfazer item por item.</span></li>
+            <li><span class="mark yes"><svg><use href="#i-yes"/></svg></span><span><b>Mostra antes de apagar</b>qualquer arquivo na limpeza.</span></li>
+            <li><span class="mark yes"><svg><use href="#i-yes"/></svg></span><span><b>Explica cada ajuste</b>em português, com a fonte técnica, no Avançado.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3"><span class="mark no"><svg><use href="#i-no"/></svg></span>O que ele nunca faz</h3>
+          <ul class="list">
+            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não toca no jogo nem no anticheat</b>enquanto você joga: nada de injeção, prioridade forçada ou arquivos do jogo abertos.</span></li>
+            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não desliga a segurança do Windows</b>como a Integridade de Memória (VBS) e as proteções da Microsoft.</span></li>
+            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não usa "tweaks milagrosos"</b>de timer e rede que circulam por aí e pioram a latência.</span></li>
+            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não coleta seus dados.</b>O NEXUS não envia nada sobre o seu PC para lugar nenhum.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HONESTIDADE ============ -->
+  <section class="section">
+    <div class="wrap honest">
+      <span class="eyebrow">Sem promessa mágica</span>
+      <p class="honest-line">Não prometemos <span class="strike" data-strike>+300 FPS.</span><br><span class="accent">Medimos.</span></p>
+      <div class="honest-cols">
+        <p class="body"><strong>Ganho de FPS depende de onde está o gargalo.</strong> Se o seu processador já está no limite, baixar os gráficos não muda quase nada, e o NEXUS não vai fingir que mudou.</p>
+        <p class="body"><strong>O que ele garante é o resto:</strong> um Windows sem lixo e sem estragos de outros otimizadores, configurado do jeito certo para jogar, e um número real para você conferir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BAIXAR ============ -->
+  <section class="section" id="baixar">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Baixar</span>
+        <h2 class="h2" data-split>Entre no beta.</h2>
+        <p class="lede">Gratuito para quem está testando. Em troca, conte o que funcionou e o que não funcionou.</p>
+      </div>
+      <div class="download beam" data-spot>
+        <div class="download-top">
+          <div class="download-cta">
+            <a class="btn btn-primary" href="downloads/NEXUS.exe" download data-download-link>
+              Baixar NEXUS.exe
+              <span class="btn-meta" data-size>111 MB</span>
+              <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </a>
+            <p class="body" data-download-status style="font-size:.88rem">Sempre a versão mais nova.</p>
+          </div>
+          <dl class="spec">
+            <dt>Versão</dt><dd class="mono" data-version>1.0.0-beta</dd>
+            <dt>Publicada</dt><dd class="mono" data-date>27/11/2026</dd>
+            <dt>Requer</dt><dd>Windows 10 ou 11, 64 bits</dd>
+            <dt>Permissão</dt><dd>Administrador, só para aplicar mudanças</dd>
+          </dl>
+        </div>
+        <ol class="install">
+          <li><span class="n">01</span><h3 class="h3">Baixe e abra</h3><p>Abra o <b>NEXUS.exe</b> de onde ele estiver, como Downloads ou a Área de Trabalho. Não precisa extrair nada.</p></li>
+          <li><span class="n">02</span><h3 class="h3">Passe pelo aviso azul</h3><p>O Windows vai dizer que protegeu o computador. Clique em <span class="kbd">Mais informações</span> e depois em <span class="kbd">Executar assim mesmo</span>. O aviso aparece porque o beta ainda não tem assinatura digital.</p></li>
+          <li><span class="n">03</span><h3 class="h3">Ele se instala sozinho</h3><p>Aceite a instalação: o NEXUS vai para Arquivos de Programas e cria atalhos. Para remover, use <b>Configurações › Aplicativos</b>.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERGUNTAS ============ -->
+  <section class="section" id="perguntas">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Perguntas</span>
+        <h2 class="h2" data-split>O que todo mundo pergunta.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Posso tomar ban usando o NEXUS?</summary><p>O NEXUS não injeta nada em jogo nenhum, não mexe em processos enquanto você joga e não altera arquivos do anticheat. O preset do CS2 só edita o arquivo de configuração de vídeo, com o jogo fechado, como você faria pelo menu do jogo.</p></details>
+        <details><summary>É seguro? E se algo der errado?</summary><p>Antes de otimizar, o NEXUS cria um ponto de restauração do Windows. Cada ajuste guarda o valor original e pode ser desfeito no Histórico, um por um ou tudo de uma vez.</p></details>
+        <details><summary>Funciona em AMD e Intel?</summary><p>Sim. O NEXUS identifica o processador (incluindo Ryzen X3D e Intel com núcleos híbridos) e a placa de vídeo, e só mostra o que se aplica ao seu PC. Os perfis automáticos do driver são da NVIDIA; para AMD há um guia passo a passo no Adrenalin.</p></details>
+        <details><summary>Vou ganhar quantos FPS?</summary><p>Depende do seu PC, e é exatamente por isso que existe o Modo Prova. Em PCs com o Windows bagunçado ou jogos configurados acima do que a placa aguenta, o ganho aparece. Em PCs já limitados pelo processador, pode não mudar, e o NEXUS vai mostrar isso.</p></details>
+        <details><summary>Como recebo as versões novas?</summary><p>O botão de baixar desta página sempre entrega a versão mais nova. Basta baixar e abrir: o NEXUS se instala por cima da versão antiga e mantém o seu histórico.</p></details>
+        <details><summary>Como desinstalo?</summary><p>Em Configurações › Aplicativos › NEXUS (beta). Se quiser voltar o Windows exatamente como era, abra o NEXUS e use Histórico › Desfazer tudo antes de desinstalar.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>NEXUS beta · feito no Brasil</span>
+    <span>Fontes: Chakra Petch, Inter e JetBrains Mono (<a href="fonts/OFL-ChakraPetch.txt">OFL</a>)</span>
+  </div>
+</footer>
+
+</body>
+</html>
