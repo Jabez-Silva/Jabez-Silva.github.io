@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0-beta",
-  "date": "2026-11-27",
-  "sizeBytes": 116240370,
-  "sha256": "A537C45DAB528CA4E3FF44678BF0205DFF6E4E608F37681B7B3CB03E49C48D72",
-  "url": "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-  "notes": "botão Corrigir em cada item do diagnóstico e instalação mais confiável."
+    "version":  "1.0.1-beta",
+    "date":  "2026-11-27",
+    "sizeBytes":  116240372,
+    "sha256":  "108DA51AA7CE0EEC141CCEE2159A01B41F6359A9888C757D212A777BF779328C",
+    "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
+    "notes":  "o que mudou"
 }
