@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.2-beta",
+    "version":  "1.0.3-beta",
     "date":  "2026-11-27",
-    "sizeBytes":  116250461,
-    "sha256":  "1CF172EE6CB6F7D29D624707D1A94A8575DF5E98F1ACA88E674C64F22EAD92D0",
+    "sizeBytes":  116267546,
+    "sha256":  "29A7DA0C7C6F413B4315FA0D7038CC91D1B7C7447420958B638F1EB40521810E",
     "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-    "notes":  "Visual mais refinado: botões, menu e chips respondem ao clique, hover suave, avisos saem deslizando e o botão Otimizar chama atenção sem piscar o tempo todo."
+    "notes":  "Painel redesenhado com a nota e os perfis em destaque; plano Desempenho Máximo; USB e PCIe sem economia e otimização de jogos em janela para menos atraso; preset do CS2 pelo consenso dos pros; ícones do menu corrigidos."
 }
