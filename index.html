@@ -52,6 +52,7 @@
       NEXUS <span class="brand-tag">BETA</span>
     </a>
     <nav class="nav" aria-label="Seções">
+      <a href="#cs2">Modo Jogo</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#seguranca">Segurança</a>
       <a href="#perguntas">Perguntas</a>
@@ -182,6 +183,66 @@
           <h3 class="h3">Mede o FPS de verdade</h3>
           <p class="body">O Modo Prova grava o jogo antes e depois e mostra a média e o 1% low. Se a diferença couber na variação normal, ele diz que não mudou.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODO JOGO · CS2 ============ -->
+  <section class="section" id="cs2">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Novo · Counter-Strike 2</span>
+        <h2 class="h2" data-split>O processador inteiro para o CS2. O resto vai para o canto.</h2>
+        <p class="lede">Com o <strong>Modo Jogo</strong> ligado, o NEXUS percebe quando o CS2 abre e manda Discord, navegador e Spotify para os núcleos que sobram. O jogo fica com os núcleos livres. Quando você fecha o CS2, tudo volta como estava.</p>
+      </div>
+
+      <div class="gm" data-gm>
+        <div class="gm-stage">
+          <div class="gm-top">
+            <button class="gm-switch" type="button" role="switch" aria-checked="false" data-gm-switch>
+              <span class="gm-track" aria-hidden="true"><span class="gm-knob"></span></span>
+              <span class="gm-switch-label">Modo Jogo</span>
+            </button>
+            <span class="gm-state mono" data-gm-state>Desligado</span>
+          </div>
+
+          <div class="cores" data-cores role="img" aria-label="Exemplo com 6 núcleos. Desligado: os apps disputam todos os núcleos com o CS2. Ligado: os apps ficam nos 2 últimos núcleos e o CS2 fica com os outros 4.">
+            <div class="core" style="--cs-off:62;--app-off:30;--cs-on:92;--app-on:0"><span class="core-n mono">N1</span><div class="core-bar"><i class="cs"></i><i class="ap"></i></div></div>
+            <div class="core" style="--cs-off:48;--app-off:44;--cs-on:90;--app-on:0"><span class="core-n mono">N2</span><div class="core-bar"><i class="cs"></i><i class="ap"></i></div></div>
+            <div class="core" style="--cs-off:70;--app-off:18;--cs-on:88;--app-on:0"><span class="core-n mono">N3</span><div class="core-bar"><i class="cs"></i><i class="ap"></i></div></div>
+            <div class="core" style="--cs-off:40;--app-off:46;--cs-on:86;--app-on:0"><span class="core-n mono">N4</span><div class="core-bar"><i class="cs"></i><i class="ap"></i></div></div>
+            <div class="core is-side" style="--cs-off:55;--app-off:28;--cs-on:0;--app-on:64"><span class="core-n mono">N5</span><div class="core-bar"><i class="cs"></i><i class="ap"></i></div></div>
+            <div class="core is-side" style="--cs-off:36;--app-off:40;--cs-on:0;--app-on:58"><span class="core-n mono">N6</span><div class="core-bar"><i class="cs"></i><i class="ap"></i></div></div>
+          </div>
+
+          <div class="gm-legend">
+            <span><i class="cs"></i>CS2</span>
+            <span><i class="ap"></i>Discord, navegador, Spotify…</span>
+          </div>
+          <p class="gm-cap">Ilustração com um processador de 6 núcleos. O NEXUS lê o seu: em Intel com núcleos E, os apps vão para eles; em Ryzen com dois CCDs, para o segundo CCD.</p>
+        </div>
+
+        <ul class="gm-list">
+          <li><b>Só mexe nos outros apps.</b>O CS2 em si não é tocado: nada de prioridade forçada, injeção ou arquivo do jogo aberto. Por isso funciona com VAC, FACEIT e GamersClub.</li>
+          <li><b>Energia no máximo só durante a partida.</b>O plano de energia sobe quando o jogo abre e volta ao seu quando ele fecha.</li>
+          <li><b>Saturação só dentro do CS2.</b>Em placas NVIDIA, as cores ficam mais vivas enquanto o CS2 está na tela. Saiu do jogo, volta ao normal.</li>
+          <li><b>Se o PC desligar no meio do jogo,</b>o NEXUS desfaz tudo na próxima vez que abrir.</li>
+        </ul>
+      </div>
+
+      <ol class="flow">
+        <li><span class="flow-n mono">01</span><h3 class="h3">Teste o FPS</h3><p>O NEXUS abre o CS2 num mapa de benchmark da Workshop e anota a média e o 1% low. Esse vira o seu ponto de partida.</p></li>
+        <li><span class="flow-n mono">02</span><h3 class="h3">Otimize</h3><p>Windows sem lixo, preset de vídeo do CS2 e os ajustes que o diagnóstico apontou.</p></li>
+        <li><span class="flow-n mono">03</span><h3 class="h3">Ligue o Modo Jogo</h3><p>Uma chave. Daí em diante ele age sozinho toda vez que o CS2 abre.</p></li>
+        <li><span class="flow-n mono">04</span><h3 class="h3">Meça de novo</h3><p>Mesmo mapa, mesmo teste. O NEXUS compara com o ponto de partida e diz se o ganho é real ou se coube na variação normal.</p></li>
+      </ol>
+
+      <div class="hvci">
+        <div>
+          <h3 class="h3">Integridade de Memória: você decide</h3>
+          <p class="body">Essa proteção do Windows pode custar alguns FPS em processadores mais antigos. O NEXUS mostra se ela está ligada e deixa desligar, <strong>só se você marcar que entendeu o risco</strong>. Ela fica fora dos perfis automáticos, o NEXUS avisa quando um anticheat como o do Valorant exige ela ligada, e um clique a liga de volta.</p>
+        </div>
+        <span class="hvci-tag mono">Opcional · nunca automático</span>
       </div>
     </div>
   </section>
@@ -362,8 +423,8 @@
         <div>
           <h3 class="h3"><span class="mark no"><svg><use href="#i-no"/></svg></span>O que ele nunca faz</h3>
           <ul class="list">
-            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não toca no jogo nem no anticheat</b>enquanto você joga: nada de injeção, prioridade forçada ou arquivos do jogo abertos.</span></li>
-            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não desliga a segurança do Windows</b>como a Integridade de Memória (VBS) e as proteções da Microsoft.</span></li>
+            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não toca no jogo nem no anticheat.</b>Nada de injeção, prioridade forçada no jogo ou arquivos do jogo abertos. O Modo Jogo só reorganiza os outros apps.</span></li>
+            <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não desliga a segurança do Windows por conta própria.</b>A Integridade de Memória só sai se você pedir e confirmar o risco. Nenhum perfil automático mexe nela.</span></li>
             <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não usa "tweaks milagrosos"</b>de timer e rede que circulam por aí e pioram a latência.</span></li>
             <li><span class="mark no"><svg><use href="#i-no"/></svg></span><span><b>Não coleta seus dados.</b>O NEXUS não envia nada sobre o seu PC para lugar nenhum.</span></li>
           </ul>
@@ -426,10 +487,13 @@
         <h2 class="h2" data-split>O que todo mundo pergunta.</h2>
       </div>
       <div class="faq">
-        <details><summary>Posso tomar ban usando o NEXUS?</summary><p>O NEXUS não injeta nada em jogo nenhum, não mexe em processos enquanto você joga e não altera arquivos do anticheat. O preset do CS2 só edita o arquivo de configuração de vídeo, com o jogo fechado, como você faria pelo menu do jogo.</p></details>
+        <details><summary>Posso tomar ban usando o NEXUS?</summary><p>O NEXUS não injeta nada em jogo nenhum, não mexe no processo do jogo e não altera arquivos do anticheat. O preset do CS2 só edita o arquivo de configuração de vídeo, com o jogo fechado, como você faria pelo menu do jogo. O Modo Jogo só muda em quais núcleos os <em>outros</em> apps rodam (Discord, navegador…), algo que o próprio Gerenciador de Tarefas faz.</p></details>
         <details><summary>É seguro? E se algo der errado?</summary><p>Antes de otimizar, o NEXUS cria um ponto de restauração do Windows. Cada ajuste guarda o valor original e pode ser desfeito no Histórico, um por um ou tudo de uma vez.</p></details>
         <details><summary>Funciona em AMD e Intel?</summary><p>Sim. O NEXUS identifica o processador (incluindo Ryzen X3D e Intel com núcleos híbridos) e a placa de vídeo, e só mostra o que se aplica ao seu PC. Os perfis automáticos do driver são da NVIDIA; para AMD há um guia passo a passo no Adrenalin.</p></details>
         <details><summary>Vou ganhar quantos FPS?</summary><p>Depende do seu PC, e é exatamente por isso que existe o Modo Prova. Em PCs com o Windows bagunçado ou jogos configurados acima do que a placa aguenta, o ganho aparece. Em PCs já limitados pelo processador, pode não mudar, e o NEXUS vai mostrar isso.</p></details>
+        <details><summary>Como funciona o teste de FPS do CS2?</summary><p>O NEXUS usa um mapa de benchmark gratuito da Workshop da Steam. Na primeira vez ele abre a página do mapa para você clicar em Inscrever-se. Depois é um botão: ele abre o CS2, roda o mapa, lê o resultado (média e 1% low) e fecha o jogo. O primeiro teste vira a sua referência, e cada teste novo é comparado com ela.</p></details>
+        <details><summary>O Modo Jogo funciona com FACEIT e GamersClub?</summary><p>Funciona. Ele não toca no CS2: só muda em quais núcleos os outros apps rodam e o plano de energia do Windows, e só enquanto o jogo está aberto. A saturação usa a mesma configuração do Painel de Controle da NVIDIA, não um programa por cima do jogo.</p></details>
+        <details><summary>Apareceu "Controle Inteligente de Aplicativos bloqueou…". E agora?</summary><p>É uma proteção do Windows 11 que bloqueia programas sem assinatura digital, e o beta do NEXUS ainda não tem uma. O diagnóstico funciona, mas a parte que aplica os ajustes fica bloqueada. A versão assinada resolve; até lá, nesses PCs o NEXUS serve só para o diagnóstico. Não recomendamos desligar essa proteção só para usar o NEXUS: depois de desligada, o Windows não deixa ligá-la de novo sem reinstalar o sistema.</p></details>
         <details><summary>Como recebo as versões novas?</summary><p>O botão de baixar desta página sempre entrega a versão mais nova. Basta baixar e abrir: o NEXUS se instala por cima da versão antiga e mantém o seu histórico.</p></details>
         <details><summary>Como desinstalo?</summary><p>Em Configurações › Aplicativos › NEXUS (beta). Se quiser voltar o Windows exatamente como era, abra o NEXUS e use Histórico › Desfazer tudo antes de desinstalar.</p></details>
       </div>

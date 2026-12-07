@@ -1,6 +1,7 @@
 import { mountDownload } from "./download.js";
 import { mountPreview } from "./preview.js";
 import { mountJourney } from "./journey.js";
+import { mountGameMode } from "./gamemode.js";
 import { splitWords } from "./split.js";
 import { mountMotion, mountSpotlights } from "./motion.js";
 
@@ -20,6 +21,9 @@ if (preview) mountPreview(preview);
 
 const journey = document.querySelector("[data-journey]");
 if (journey) mountJourney(journey);
+
+const gm = document.querySelector("[data-gm]");
+if (gm) mountGameMode(gm);
 
 mountMotion({ progressBar: document.querySelector("[data-progress]"), tilt: document.querySelector("[data-tilt]") });
 mountSpotlights(document.querySelectorAll("[data-spot]"));
