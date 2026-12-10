@@ -2,6 +2,7 @@ import { mountDownload } from "./download.js";
 import { mountPreview } from "./preview.js";
 import { mountJourney } from "./journey.js";
 import { mountGameMode } from "./gamemode.js";
+import { mountScenes } from "./scenes.js";
 import { splitWords } from "./split.js";
 import { mountMotion, mountSpotlights } from "./motion.js";
 
@@ -24,6 +25,9 @@ if (journey) mountJourney(journey);
 
 const gm = document.querySelector("[data-gm]");
 if (gm) mountGameMode(gm);
+
+const nav = document.querySelector(".nav");
+if (nav) mountScenes(nav);
 
 mountMotion({ progressBar: document.querySelector("[data-progress]"), tilt: document.querySelector("[data-tilt]") });
 mountSpotlights(document.querySelectorAll("[data-spot]"));
