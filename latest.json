@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.4-beta",
-    "date":  "2026-12-10",
-    "sizeBytes":  116336422,
-    "sha256":  "6BD9841E6069A74C0122596AB2816F256CC40DE3F123A124D87A21AD69501B39",
+    "version":  "1.0.5-beta",
+    "date":  "2026-12-11",
+    "sizeBytes":  116342063,
+    "sha256":  "32E2E9B44009B690137F9CEC35674B304982206C7602312C89433A41825EDA2A",
     "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-    "notes":  "Modo Jogo para CS2 (apps de fundo em núcleos separados, energia no máximo durante a partida e saturação só no jogo); teste de FPS do CS2 com mapa da Oficina; Integridade de Memória opcional; transições novas entre as telas."
+    "notes":  "Visual novo: fundo com grade e luzes, cards com mais profundidade, menu lateral redesenhado, cabeçalhos de página novos, interruptores mais legíveis e Histórico em lista única."
 }
