@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.6-beta",
+    "version":  "1.0.7-beta",
     "date":  "2026-12-11",
-    "sizeBytes":  116355834,
-    "sha256":  "F088E4ABA86D5156DDCD6BF570867E173407D5C9B2428B3B064C77B0FAB5350D",
+    "sizeBytes":  116356151,
+    "sha256":  "C2393E0261E8965D1DBA7A7258677307483B25C637C7B59C8570A3ADE11F45AE",
     "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-    "notes":  "Atualização dentro do app: quando sair versão nova, o NEXUS avisa e se atualiza com um clique em Atualizar agora, no menu."
+    "notes":  "Novo ajuste opcional na tela Avançado: desligar as proteções contra Spectre e Meltdown. Pode dar alguns FPS a mais em processadores mais antigos. Meça antes e depois; se não ganhar, desfaça."
 }
