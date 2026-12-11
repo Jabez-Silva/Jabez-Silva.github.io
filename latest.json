@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.5-beta",
+    "version":  "1.0.6-beta",
     "date":  "2026-12-11",
-    "sizeBytes":  116342063,
-    "sha256":  "32E2E9B44009B690137F9CEC35674B304982206C7602312C89433A41825EDA2A",
+    "sizeBytes":  116355834,
+    "sha256":  "F088E4ABA86D5156DDCD6BF570867E173407D5C9B2428B3B064C77B0FAB5350D",
     "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-    "notes":  "Visual novo: fundo com grade e luzes, cards com mais profundidade, menu lateral redesenhado, cabeçalhos de página novos, interruptores mais legíveis e Histórico em lista única."
+    "notes":  "Atualização dentro do app: quando sair versão nova, o NEXUS avisa e se atualiza com um clique em Atualizar agora, no menu."
 }
