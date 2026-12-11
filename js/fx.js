@@ -139,39 +139,45 @@ export function mountFx({ onIntroDone } = {}) {
       scrollTrigger: { trigger: p, start: "top 82%", end: "bottom 42%", scrub: 0.6 } });
   }
 
+  // Entradas reversíveis: tocam ao descer até o elemento e se desfazem ao voltar para cima dele,
+  // para tocar de novo na próxima passagem.
+  const replay = { toggleActions: "play none none reverse" };
+
   // ---------- Títulos das seções ----------
   $$("[data-split]:not([data-split='hero'])").forEach((h) => {
     const s = splitLines(h);
     if (!s) return;
     gsap.from(s.lines, { yPercent: 110, duration: 1.1, ease, stagger: 0.1,
-      scrollTrigger: { trigger: h, start: "top 86%", once: true } });
+      scrollTrigger: { trigger: h, start: "top 86%", ...replay } });
   });
 
   // ---------- Blocos que aparecem ----------
   $$("[data-fade]").filter((el) => !hero.contains(el)).forEach((el) => {
     gsap.fromTo(el, { autoAlpha: 0, y: 48 }, { autoAlpha: 1, y: 0, duration: 1.1, ease,
-      scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+      scrollTrigger: { trigger: el, start: "top 88%", ...replay } });
   });
   $$("[data-stagger]").forEach((group) => {
     gsap.from(group.children, { autoAlpha: 0, y: 64, duration: 1.1, ease, stagger: 0.12,
-      scrollTrigger: { trigger: group, start: "top 85%", once: true } });
+      scrollTrigger: { trigger: group, start: "top 85%", ...replay } });
   });
 
   // Passos do CS2: a linha se desenha com a rolagem e os passos entram em sequência.
   const flow = $("[data-flow]");
   if (flow) {
     gsap.to("[data-flow-line]", { scaleX: 1, ease: "none", scrollTrigger: { trigger: flow, start: "top 85%", end: "top 45%", scrub: 0.8 } });
-    gsap.from($$("li", flow), { autoAlpha: 0, y: 40, duration: 0.9, ease, stagger: 0.12, scrollTrigger: { trigger: flow, start: "top 85%", once: true } });
+    gsap.from($$("li", flow), { autoAlpha: 0, y: 40, duration: 0.9, ease, stagger: 0.12, scrollTrigger: { trigger: flow, start: "top 85%", ...replay } });
   }
 
-  // Honestidade: as linhas sobem e o "+300 FPS" é riscado.
+  // Honestidade: as linhas sobem e o "+300 FPS" é riscado enquanto a frase está na faixa central da tela.
+  // Saiu por cima ou por baixo, o risco se desfaz; voltou, ele risca de novo.
   const honest = $("[data-honest]");
   if (honest) {
     const s = splitLines(honest);
-    const tl = gsap.timeline({ scrollTrigger: { trigger: honest, start: "top 80%", once: true } });
-    if (s) tl.from(s.lines, { yPercent: 110, duration: 1.2, ease, stagger: 0.12 });
+    if (s) gsap.from(s.lines, { yPercent: 110, duration: 1.2, ease, stagger: 0.12,
+      scrollTrigger: { trigger: honest, start: "top 85%", ...replay } });
     const strike = $("[data-strike]", honest);
-    if (strike) tl.add(() => strike.classList.add("is-in"), 0.5);
+    if (strike) ScrollTrigger.create({ trigger: strike, start: "top 78%", end: "bottom 22%",
+      onToggle: (self) => strike.classList.toggle("is-in", self.isActive) });
   }
 
   // Rodapé: o NEXUS gigante sobe com a rolagem.

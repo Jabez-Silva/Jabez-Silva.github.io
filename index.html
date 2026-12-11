@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NEXUS — o primeiro programa depois de formatar</title>
+  <title>NEXUS — seu Windows pronto para jogar</title>
   <meta name="description" content="Otimizador honesto para Windows e jogos: diagnostica antes de mexer, mede o FPS antes e depois e desfaz tudo com um clique. Beta gratuito para testadores.">
   <meta name="theme-color" content="#05080D">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jabez-silva.github.io/">
   <meta property="og:site_name" content="NEXUS">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="NEXUS — o primeiro programa depois de formatar">
+  <meta property="og:title" content="NEXUS — seu Windows pronto para jogar">
   <meta property="og:description" content="Diagnostica antes de mexer, mede o FPS de verdade e desfaz tudo. Beta gratuito para Windows 10 e 11.">
   <meta property="og:image" content="https://jabez-silva.github.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="NEXUS: o primeiro programa depois de formatar. Nota do PC 78 de 100.">
+  <meta property="og:image:alt" content="NEXUS: seu Windows pronto para jogar. Nota do PC 78 de 100.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jabez-silva.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -54,6 +54,7 @@
     <symbol id="i-broom" viewBox="0 0 24 24"><path d="M5 20h14M7 20l2-7h6l2 7M12 13V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
     <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></symbol>
     <symbol id="i-yes" viewBox="0 0 10 10"><path d="M1.5 5.2 4 7.5 8.5 2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M8.5 5.5c-1.6.3-3 .8-4.2 1.6C2.6 10 2 12.8 2.2 16.2c1.4 1.1 3 1.8 4.7 2.3l1-1.6c-.6-.2-1.1-.5-1.6-.8M15.5 5.5c1.6.3 3 .8 4.2 1.6 1.7 2.9 2.3 5.7 2.1 9.1-1.4 1.1-3 1.8-4.7 2.3l-1-1.6c.6-.2 1.1-.5 1.6-.8M6.6 16.3c3.4 1.6 7.4 1.6 10.8 0M9 12.5h.01M15 12.5h.01M8.5 5.5l.6 1.3c1.9-.4 3.9-.4 5.8 0l.6-1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-no" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2 2 8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </defs>
 </svg>
@@ -66,7 +67,7 @@
   </div>
 </div>
 <div class="cursor" aria-hidden="true" data-cursor><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
-<div class="bg-fx" aria-hidden="true"><div class="grid"></div><div class="glow g1" data-glow></div><div class="glow g2" data-glow></div></div>
+<div class="bg-fx" aria-hidden="true"><div class="grid"></div><canvas class="core" data-core></canvas><div class="glow g1" data-glow></div><div class="glow g2" data-glow></div></div>
 <div class="grain" aria-hidden="true"></div>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -93,11 +94,11 @@
   <section class="hero" data-hero>
     <div class="wrap hero-copy">
       <span class="chip" data-fade><i></i>Beta gratuito · <b data-version>1.0.0-beta</b></span>
-      <h1 class="display" data-split="hero">O primeiro programa depois de <span class="grad">formatar.</span></h1>
-      <p class="lede" data-fade>O NEXUS examina seu Windows, mostra o que está atrapalhando seus jogos e corrige <strong>só o que faz diferença</strong>. Mede o FPS antes e depois. E desfaz tudo com um clique.</p>
+      <h1 class="display" data-split="hero">Seu Windows <span class="grad">pronto para jogar.</span></h1>
+      <p class="lede" data-fade>O NEXUS acha o que está tirando FPS do seu PC, corrige <strong>só o que faz diferença</strong> e mede o FPS antes e depois. Tudo se desfaz com um clique. Para instalar logo depois de formatar ou no Windows que você já usa.</p>
       <div class="hero-cta" data-fade>
         <a class="btn btn-primary btn-lg" href="#baixar" data-download-link data-magnetic>
-          Baixar o beta
+          Baixar grátis
           <span class="btn-meta" data-version>v1.0.0-beta</span>
           <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         </a>
@@ -181,6 +182,39 @@
     </div>
   </div>
 
+  <!-- ============ DOR ============ -->
+  <section class="section pain-sec">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Reconhece algum desses?</span>
+        <h2 class="h2" data-split>O PC é bom. O jogo não roda como deveria.</h2>
+      </div>
+      <div class="pain-grid" data-stagger>
+        <article class="promise pain" data-spot>
+          <span class="pain-tag">01 · Travadas</span>
+          <h3 class="h3">Travadinhas no meio da partida.</h3>
+          <p class="body">O FPS médio até é alto, mas do nada o jogo engasga. É o 1% low lá embaixo.</p>
+        </article>
+        <article class="promise pain" data-spot>
+          <span class="pain-tag">02 · Windows pesado</span>
+          <h3 class="h3">Windows lento depois de meses de uso.</h3>
+          <p class="body">Apps de fábrica, programas iniciando junto com o PC e gravação ligada em segundo plano sem você saber.</p>
+        </article>
+        <article class="promise pain" data-spot>
+          <span class="pain-tag">03 · Otimizador ruim</span>
+          <h3 class="h3">Já usou otimizador e ficou pior.</h3>
+          <p class="body">Programa que mexe em tudo, deixa ajuste quebrado no Windows e não tem como voltar atrás.</p>
+        </article>
+        <article class="promise pain" data-spot>
+          <span class="pain-tag">04 · No escuro</span>
+          <h3 class="h3">Mexe nas configurações às cegas.</h3>
+          <p class="body">Muda uma opção, acha que melhorou, mas não tem como saber se foi isso ou sorte.</p>
+        </article>
+      </div>
+      <p class="pain-close" data-fade>O NEXUS foi feito para resolver <strong>esses quatro</strong>.</p>
+    </div>
+  </section>
+
   <!-- ============ DECLARAÇÃO ============ -->
   <section class="statement" data-statement>
     <div class="wrap">
@@ -193,22 +227,22 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">A promessa</span>
-        <h2 class="h2" data-split>Resultado, sem firula.</h2>
+        <h2 class="h2" data-split>Três regras que o NEXUS não quebra.</h2>
       </div>
       <div class="promise-grid" data-stagger>
         <article class="promise" data-spot>
           <span class="promise-n" aria-hidden="true">01</span>
-          <h3 class="h3">Diagnostica antes de mexer</h3>
+          <h3 class="h3">Olha antes de mexer</h3>
           <p class="body">Memória, plano de energia, driver, espaço em disco e os estragos que outros otimizadores deixaram. Você vê o que está errado, e por quê, antes de qualquer mudança.</p>
         </article>
         <article class="promise" data-spot>
           <span class="promise-n" aria-hidden="true">02</span>
-          <h3 class="h3">Tudo pode ser desfeito</h3>
+          <h3 class="h3">Tudo tem volta</h3>
           <p class="body">Ponto de restauração antes de otimizar, histórico de cada ajuste e um botão de desfazer tudo. Nada fica preso no seu Windows.</p>
         </article>
         <article class="promise" data-spot>
           <span class="promise-n" aria-hidden="true">03</span>
-          <h3 class="h3">Mede o FPS de verdade</h3>
+          <h3 class="h3">Prova com número</h3>
           <p class="body">O Modo Prova grava o jogo antes e depois e mostra a média e o 1% low. Se a diferença couber na variação normal, ele diz que não mudou.</p>
         </article>
       </div>
@@ -222,7 +256,7 @@
       <div class="section-head">
         <span class="eyebrow">Novo · Counter-Strike 2</span>
         <h2 class="h2" data-split>O processador inteiro para o CS2. O resto vai para o canto.</h2>
-        <p class="lede" data-fade>Com o <strong>Modo Jogo</strong> ligado, o NEXUS percebe quando o CS2 abre e manda Discord, navegador e Spotify para os núcleos que sobram. O jogo fica com os núcleos livres. Quando você fecha o CS2, tudo volta como estava.</p>
+        <p class="lede" data-fade>Ligou o <strong>Modo Jogo</strong> uma vez, esqueceu. Toda vez que o CS2 abre, o NEXUS tira o Discord, o navegador e o Spotify do caminho e deixa os núcleos livres só para o jogo. Fechou o CS2, tudo volta como estava.</p>
       </div>
 
       <div class="gm" data-gm data-fade>
@@ -270,7 +304,7 @@
       <div class="hvci" data-fade>
         <div>
           <h3 class="h3">Integridade de Memória: você decide</h3>
-          <p class="body">Essa proteção do Windows pode custar alguns FPS em processadores mais antigos. O NEXUS mostra se ela está ligada e deixa desligar, <strong>só se você marcar que entendeu o risco</strong>. Ela fica fora dos perfis automáticos, o NEXUS avisa quando um anticheat como o do Valorant exige ela ligada, e um clique a liga de volta.</p>
+          <p class="body">Essa proteção do Windows pode custar alguns FPS em processadores mais antigos. O NEXUS mostra se ela está ligada e deixa desligar, <strong>só depois que você confirma o risco</strong>. Ela nunca entra nos perfis automáticos, o NEXUS avisa quando um anticheat (como o do Valorant) exige ela ligada, e um clique liga de volta.</p>
         </div>
         <span class="hvci-tag mono">Opcional · nunca automático</span>
       </div>
@@ -457,6 +491,7 @@
             <li><span class="mark no" aria-hidden="true"><svg><use href="#i-no"/></svg></span><span><b>Não desliga a segurança do Windows por conta própria.</b>A Integridade de Memória só sai se você pedir e confirmar o risco. Nenhum perfil automático mexe nela.</span></li>
             <li><span class="mark no" aria-hidden="true"><svg><use href="#i-no"/></svg></span><span><b>Não usa "tweaks milagrosos"</b>de timer e rede que circulam por aí e pioram a latência.</span></li>
             <li><span class="mark no" aria-hidden="true"><svg><use href="#i-no"/></svg></span><span><b>Não coleta seus dados.</b>O NEXUS não envia nada sobre o seu PC para lugar nenhum.</span></li>
+            <li><span class="mark no" aria-hidden="true"><svg><use href="#i-no"/></svg></span><span><b>Não te prende.</b>Um clique em Histórico › Desfazer tudo e o seu Windows volta a ser como era.</span></li>
           </ul>
         </div>
       </div>
@@ -483,13 +518,14 @@
           <div class="download-cta">
             <span class="eyebrow">Baixar</span>
             <h2 class="download-title" data-split>Entre no beta.</h2>
-            <p class="lede">Gratuito para quem está testando. Em troca, conte o que funcionou e o que não funcionou.</p>
+            <p class="lede">De graça enquanto estiver em beta. Em troca, só pedimos que você conte o que funcionou e o que não funcionou.</p>
             <a class="btn btn-primary btn-lg" href="downloads/NEXUS.exe" download data-download-link data-magnetic>
               Baixar NEXUS.exe
               <span class="btn-meta" data-size>111 MB</span>
               <svg class="btn-arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
             </a>
             <p class="download-status" data-download-status>Sempre a versão mais nova.</p>
+            <a class="discord-link" href="" target="_blank" rel="noopener" data-discord><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Dúvidas e resultados no grupo do Discord</a>
           </div>
           <dl class="spec">
             <dt>Versão</dt><dd class="mono" data-version>1.0.0-beta</dd>
@@ -515,6 +551,8 @@
         <h2 class="h2" data-split>O que todo mundo pergunta.</h2>
       </div>
       <div class="faq" data-faq>
+        <details><summary>Preciso formatar o PC para usar?</summary><p>Não. O NEXUS funciona no Windows que você já tem: ele encontra o que está atrapalhando e corrige sem apagar nada seu. E se você acabou de formatar, ele é o primeiro programa ideal para deixar o Windows novo pronto para jogar.</p></details>
+        <details><summary>Quanto tempo leva?</summary><p>O diagnóstico leva alguns segundos e não muda nada no seu PC. Otimizar é um botão, e o teste de FPS do CS2 também.</p></details>
         <details><summary>Posso tomar ban usando o NEXUS?</summary><p>O NEXUS não injeta nada em jogo nenhum, não mexe no processo do jogo e não altera arquivos do anticheat. O preset do CS2 só edita o arquivo de configuração de vídeo, com o jogo fechado, como você faria pelo menu do jogo. O Modo Jogo só muda em quais núcleos os <em>outros</em> apps rodam (Discord, navegador…), algo que o próprio Gerenciador de Tarefas faz.</p></details>
         <details><summary>É seguro? E se algo der errado?</summary><p>Antes de otimizar, o NEXUS cria um ponto de restauração do Windows. Cada ajuste guarda o valor original e pode ser desfeito no Histórico, um por um ou tudo de uma vez.</p></details>
         <details><summary>Funciona em AMD e Intel?</summary><p>Sim. O NEXUS identifica o processador (incluindo Ryzen X3D e Intel com núcleos híbridos) e a placa de vídeo, e só mostra o que se aplica ao seu PC. Os perfis automáticos do driver são da NVIDIA; para AMD há um guia passo a passo no Adrenalin.</p></details>
@@ -532,12 +570,12 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-cta">
-      <p>Pronto para ver o que está travando seu PC?</p>
-      <a class="btn btn-primary btn-lg" href="#baixar" data-magnetic>Baixar o beta <span class="btn-meta" data-version>v1.0.0-beta</span></a>
+      <div><p>Pronto para ver o que está travando seu PC?</p><span class="foot-note">O diagnóstico leva segundos e não muda nada no seu PC.</span></div>
+      <a class="btn btn-primary btn-lg" href="#baixar" data-magnetic>Baixar grátis <span class="btn-meta" data-version>v1.0.0-beta</span></a>
     </div>
     <p class="foot-big" aria-hidden="true" data-foot-big>NEXUS</p>
     <div class="foot-row">
-      <span>NEXUS beta · feito no Brasil</span>
+      <span>NEXUS beta · feito no Brasil<a class="foot-discord" href="" target="_blank" rel="noopener" data-discord> · Discord</a></span>
       <span>Fontes: Chakra Petch, Inter e JetBrains Mono (<a href="fonts/OFL-ChakraPetch.txt">OFL</a>)</span>
     </div>
   </div>

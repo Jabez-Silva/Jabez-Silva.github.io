@@ -509,9 +509,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .chip { font-size: .7rem; }
 }
 .motion [data-split] { visibility: hidden; }
-.strike::after { transition: transform 700ms var(--ease-in-out); }
+.strike::after { transform-origin: right; transition: transform 650ms var(--ease-in-out); }
+.strike.is-in::after { transform-origin: left; transition-duration: 800ms; }
 .motion .strike.is-in::after { transform: scaleX(1); }
 .statement .grad-w .word { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- Dor ---------- */
+.pain-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.promise.pain { min-height: 280px; gap: 14px; }
+.pain .h3 { margin-top: auto; font-size: 1.3rem; }
+.pain-tag { font: 600 .72rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--crit); }
+.pain-close { margin: clamp(28px, 4vw, 44px) 0 0; font: 700 clamp(1.3rem, 2.4vw, 1.9rem)/1.2 var(--f-display); color: var(--ink-2); }
+.pain-close strong { color: var(--ink); }
+@media (max-width: 1100px) { .pain-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .pain-grid { grid-template-columns: 1fr; } .promise.pain { min-height: 0; } }
+
+/* ---------- Discord (some enquanto não houver link) ---------- */
+[data-discord][href=""] { display: none !important; }
+.discord-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 4px; transition: color 200ms ease, border-color 200ms ease; }
+.discord-link svg { color: #8C9EFF; }
+@media (hover: hover) and (pointer: fine) { .discord-link:hover { color: var(--accent); border-color: var(--accent); } }
+.foot-note { display: block; margin-top: 10px; color: var(--ink-2); font-size: .95rem; }
+
+/* ---------- Núcleo animado de fundo ---------- */
+.bg-fx .core { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.6s ease; }
+.bg-fx .core.is-on { opacity: 1; }
+/* O texto do topo fica legível sobre o núcleo: uma sombra suave atrás dele. */
+.hero-copy { position: relative; isolation: isolate; }
+.hero-copy::before { content: ""; position: absolute; inset: -12% -8% -8%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 46% 50% at 50% 56%, rgba(5,8,13,.86), rgba(5,8,13,.55) 58%, transparent 82%); }
