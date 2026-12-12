@@ -81,6 +81,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .lede { font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--ink-2); max-width: 56ch; margin: 0; text-wrap: pretty; }
 .body { color: var(--ink-2); max-width: 62ch; margin: 0; text-wrap: pretty; }
 .lede strong, .body strong { color: var(--ink); font-weight: 600; }
+/* Sem ajuste entre pares de letras: o título tem a mesma largura dividido em letras e inteiro (não pula no fim). */
+[data-split="hero"] { font-kerning: none; }
+.split-line-mask { overflow-clip-margin: .2em; } /* não corta a perna do "g" e do "p" */
 .split-line { overflow: clip; overflow-clip-margin: 0.15em; padding-bottom: .06em; margin-bottom: -.06em; }
 
 /* ---------- Botões ---------- */
@@ -541,3 +544,17 @@ html.lenis, html.lenis body { height: auto; }
 .hero-copy { position: relative; isolation: isolate; }
 .hero-copy::before { content: ""; position: absolute; inset: -12% -8% -8%; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 46% 50% at 50% 56%, rgba(5,8,13,.86), rgba(5,8,13,.55) 58%, transparent 82%); }
+
+/* ---------- Celular: sem os efeitos que o chip de vídeo sente ---------- */
+/* As luzes já são degradês suaves; o desfoque por cima e o grão na tela toda só custavam quadros. */
+@media (max-width: 768px) {
+  .bg-fx .glow, .hero-window::after { filter: none; }
+  .grain { display: none; }
+  .btn-ghost, .site-head.is-scrolled { backdrop-filter: none; }
+  .site-head.is-scrolled { background: rgba(5,8,13,.94); }
+}
+/* Camadas da abertura já nascem prontas: criá-las no meio da animação era um tranco logo após o 100%. */
+/* Fundo .99 e não 1: atrás de uma cortina opaca o navegador não pinta a página, e tudo ficava para quando ela sobe. */
+.motion.intro .loader { will-change: transform; background: rgba(4,6,10,.99); }
+.motion.intro .loader-in { will-change: transform, opacity; }
+.motion [data-hero] [data-fade] { will-change: transform, opacity; }

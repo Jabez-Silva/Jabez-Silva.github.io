@@ -22,6 +22,7 @@ export function mountFx({ onIntroDone } = {}) {
   gsap.registerPlugin(ScrollTrigger);
   if (SplitText) gsap.registerPlugin(SplitText);
   const ease = "expo.out";
+  const small = matchMedia("(max-width: 768px)").matches; // celular: entrada mais leve
 
   // ---------- Rolagem suave ----------
   let lenis = null;
@@ -29,7 +30,6 @@ export function mountFx({ onIntroDone } = {}) {
     lenis = new Lenis({ lerp: 0.1, anchors: { offset: -72 } });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
   }
 
   // ---------- Cabeçalho: some ao descer, volta ao subir; barra de progresso ----------
@@ -63,18 +63,33 @@ export function mountFx({ onIntroDone } = {}) {
   const heroTl = gsap.timeline({ paused: true });
   if (heroTitle) {
     if (SplitText) {
-      const s = SplitText.create(heroTitle, { type: "lines,chars", mask: "lines", linesClass: "split-line" });
+      const s = SplitText.create(heroTitle, { type: small ? "lines" : "lines,chars", mask: "lines", linesClass: "split-line" });
       gsap.set(heroTitle, { visibility: "visible" });
-      // Durante a entrada, as letras do degradê usam o ciano; ao terminar, o texto volta ao original (com degradê).
-      $$(".grad .char", heroTitle).forEach((c) => (c.style.color = "var(--accent)"));
-      heroTl.from(s.chars, { yPercent: 115, rotate: 6, duration: 1.2, ease, stagger: 0.022, onComplete: () => s.revert() }, 0);
+      // Letra em movimento sai do recorte do degradê do pai e fica invisível até a animação acabar.
+      // Por isso cada letra leva a própria fatia do degradê; ao terminar, o texto volta ao original.
+      if (!small) {
+        const slices = s.chars.filter((c) => c.closest(".grad")).map((c) => {
+          const g = c.closest(".grad").getBoundingClientRect(), r = c.getBoundingClientRect();
+          return [c, g.width, g.left - r.left];
+        });
+        slices.forEach(([c, w, x]) => Object.assign(c.style, {
+          backgroundImage: "var(--grad)", backgroundSize: `${w}px 100%`, backgroundPosition: `${x}px 0`, backgroundRepeat: "no-repeat",
+          webkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
+          paddingBottom: ".2em", marginBottom: "-.2em", // o degradê cobre a perna do "g" e do "p"
+        }));
+      }
+      // No celular sobem 2 ou 3 linhas inteiras, em vez de uma camada por letra.
+      if (small) heroTl.from(s.lines, { yPercent: 110, duration: 1, ease, stagger: 0.09, onComplete: () => s.revert() }, 0);
+      else heroTl.from(s.chars, { yPercent: 115, rotate: 6, duration: 1.2, ease, stagger: 0.022, onComplete: () => s.revert() }, 0);
     } else {
       gsap.set(heroTitle, { visibility: "visible" });
     }
   }
-  heroTl.fromTo($$("[data-fade]", hero), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, ease, stagger: 0.09 }, 0.35);
+  // Começa em .01 (não se vê, mas já fica pintado), para não pintar tudo na hora de entrar.
+  heroTl.fromTo($$("[data-fade]", hero), { opacity: 0.01, y: 26 }, { opacity: 1, y: 0, duration: 1, ease, stagger: 0.09 }, 0.35);
   const stage = $(".hero-stage", hero);
-  if (stage) heroTl.from(stage, { y: 140, autoAlpha: 0, duration: 1.5, ease }, 0.55);
+  // No celular a janela já fica pintada atrás da cortina: aparecer do zero ali era parte da travada.
+  if (stage && !small) heroTl.from(stage, { y: 140, autoAlpha: 0, duration: 1.5, ease }, 0.55);
 
   // A janela do app chega inclinada e endireita com a rolagem.
   const win = $("[data-hero-window]");
@@ -90,9 +105,11 @@ export function mountFx({ onIntroDone } = {}) {
   }
 
   // ---------- Abertura (uma vez por sessão) ----------
-  const startHero = () => { heroTl.play(); onIntroDone?.(); };
-  if (root.classList.contains("intro")) {
-    lenis?.stop();
+  // A prévia e o núcleo só começam quando o texto do topo terminou de entrar.
+  heroTl.eventCallback("onComplete", () => onIntroDone?.());
+  const startHero = () => heroTl.play();
+  const runIntro = () => {
+    if (!root.classList.contains("intro")) { lenis?.start(); startHero(); return; }
     const counter = { v: 0 };
     const count = $("[data-loader-count]");
     gsap.timeline({
@@ -104,12 +121,10 @@ export function mountFx({ onIntroDone } = {}) {
     })
       .to(counter, { v: 100, duration: 1.1, ease: "power2.inOut", onUpdate: () => (count.textContent = String(Math.round(counter.v)).padStart(3, "0")) })
       .to("[data-loader-bar]", { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0)
-      .to(".loader-in", { autoAlpha: 0, y: -20, duration: 0.4, ease: "power2.in" }, ">-0.05")
+      .to(".loader-in", { opacity: 0.01, duration: 0.4, ease: "power2.in" }, ">-0.05")
       .to("[data-loader]", { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, ">-0.1")
-      .add(startHero, "<0.35");
-  } else {
-    startHero();
-  }
+      .add(startHero, small ? "<0.6" : "<0.35");
+  };
 
   // ---------- Faixa: rola sozinha e acelera/inclina com a velocidade da rolagem ----------
   const track = $("[data-ticker-track]");
@@ -222,7 +237,19 @@ export function mountFx({ onIntroDone } = {}) {
   }
 
   // Fontes mudam alturas: recalcula os gatilhos depois que carregam.
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  const fonts = document.fonts?.ready ?? Promise.resolve();
+  if (root.classList.contains("intro")) {
+    // O contador só anda depois de todo o trabalho pesado (fontes, medidas, primeira pintura),
+    // para o 100% significar "pronto". Se as fontes demorarem, segue depois de 1,5 s.
+    lenis?.stop();
+    Promise.race([fonts, new Promise((r) => setTimeout(r, 1500))]).then(() => {
+      ScrollTrigger.refresh();
+      requestAnimationFrame(() => requestAnimationFrame(runIntro));
+    });
+  } else {
+    runIntro();
+  }
+  fonts.then(() => ScrollTrigger.refresh());
 }
 
 function mountCursor(gsap) {

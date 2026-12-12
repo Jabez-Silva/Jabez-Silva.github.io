@@ -42,12 +42,14 @@ export function mountCore(canvas) {
   }
 
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 1.5);
+    // No celular a barra de endereço muda só a altura: refazer o canvas nessa hora dava um tranco na rolagem.
+    if (!fine && w === innerWidth && Math.abs(h - innerHeight) < 160) return;
     w = innerWidth; h = innerHeight;
+    dpr = Math.min(devicePixelRatio || 1, w < 768 ? 1.25 : 1.5);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = Math.min(w, h) * (w < 768 ? 0.4 : 0.34);
-    const n = w < 768 ? 120 : 220;
+    const n = w < 768 ? 90 : 220;
     if (nodes.length !== n) build(n);
   }
 
@@ -74,7 +76,7 @@ export function mountCore(canvas) {
     const y = scrollY;
     const vel = y - lastY; lastY = y;
     spin += (clamp(vel, -80, 80) * 0.0009 - spin) * 0.08;   // rolar acelera o giro; parar desacelera suave
-    ay += 0.0016 + spin;
+    ay += (0.0016 + spin) * (w < 768 ? 2 : 1);               // metade dos quadros, mesmo giro
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
 
     const heroK = clamp(y / h, 0, 1);                        // 0 no topo, 1 depois da primeira tela
@@ -188,7 +190,10 @@ export function mountCore(canvas) {
 
   resize();
   let raf = 0;
-  const loop = (t) => { frame(t); raf = requestAnimationFrame(loop); };
+  // No celular, 30 quadros por segundo bastam para um fundo e deixam folga para a rolagem.
+  const gap = w < 768 ? 30 : 0;
+  let last = 0;
+  const loop = (t) => { raf = requestAnimationFrame(loop); if (t - last >= gap) { last = t; frame(t); } };
   const start = () => { if (!raf && !still) raf = requestAnimationFrame(loop); };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
 

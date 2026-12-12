@@ -11,10 +11,13 @@ const preview = document.querySelector("[data-preview]");
 const intro = document.documentElement.classList.contains("intro");
 const p = preview ? mountPreview(preview, { autoplay: !intro }) : null;
 
-mountFx({ onIntroDone: () => { if (intro && p && !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(p.play, 700); } });
-
 const core = document.querySelector("[data-core]");
-if (core) mountCore(core);
+
+// O núcleo e a prévia esperam o texto do topo terminar de entrar, para não disputar os mesmos quadros.
+mountFx({ onIntroDone: () => {
+  if (core) mountCore(core);
+  if (intro && p && !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(p.play, 300);
+} });
 
 const journey = document.querySelector("[data-journey]");
 if (journey) mountJourney(journey);
