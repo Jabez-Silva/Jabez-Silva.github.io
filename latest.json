@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.8-beta",
+    "version":  "1.0.9-beta",
     "date":  "2026-12-15",
-    "sizeBytes":  116358415,
-    "sha256":  "AC6CD3216F38B16E2097B2EF53068E7EBBB6865BA7BBA21693B02394BB41F8FF",
+    "sizeBytes":  116369984,
+    "sha256":  "29F5AE066D5C0294F844E1CC55ACBDDF7E7B75F0597328FBA9E0481FEFC9B81F",
     "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-    "notes":  "Botões mais fáceis de ler, controle de saturação do CS2 com visual novo, Limpeza mostra quando está calculando e Bloatware só libera a remoção com algo marcado."
+    "notes":  "Tela Jogos em abas, uma para cada jogo. Modo Prova em passo a passo, com gráfico de antes e depois."
 }
