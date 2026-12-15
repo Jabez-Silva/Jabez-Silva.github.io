@@ -84,7 +84,7 @@ export function mountCore(canvas) {
     const cy = h * (0.44 - heroK * 0.04) + my * 12;
     const rotY = ay + mx * 0.35, rotX = 0.38 + my * 0.22 + heroK * 0.25;
     const sy = Math.sin(rotY), cY = Math.cos(rotY), sX = Math.sin(rotX), cX = Math.cos(rotX);
-    const alpha = 1 - heroK * 0.5;                            // mais discreto atrás do conteúdo
+    const alpha = 1 - heroK * 0.8;                            // forte no topo, quase apagado atrás dos textos
 
     ctx.clearRect(0, 0, w, h);
     ctx.globalCompositeOperation = "lighter";

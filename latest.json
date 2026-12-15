@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.7-beta",
-    "date":  "2026-12-11",
-    "sizeBytes":  116356151,
-    "sha256":  "C2393E0261E8965D1DBA7A7258677307483B25C637C7B59C8570A3ADE11F45AE",
+    "version":  "1.0.8-beta",
+    "date":  "2026-12-15",
+    "sizeBytes":  116358415,
+    "sha256":  "AC6CD3216F38B16E2097B2EF53068E7EBBB6865BA7BBA21693B02394BB41F8FF",
     "url":  "https://github.com/Jabez-Silva/Jabez-Silva.github.io/releases/latest/download/NEXUS.exe",
-    "notes":  "Novo ajuste opcional na tela Avançado: desligar as proteções contra Spectre e Meltdown. Pode dar alguns FPS a mais em processadores mais antigos. Meça antes e depois; se não ganhar, desfaça."
+    "notes":  "Botões mais fáceis de ler, controle de saturação do CS2 com visual novo, Limpeza mostra quando está calculando e Bloatware só libera a remoção com algo marcado."
 }

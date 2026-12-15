@@ -1,10 +1,13 @@
 import { mountDownload } from "./download.js";
+import { mountSendLink } from "./sendlink.js";
 import { mountPreview } from "./preview.js";
 import { mountJourney } from "./journey.js";
 import { mountGameMode } from "./gamemode.js";
 import { mountScenes } from "./scenes.js";
 import { mountFx } from "./fx.js";
 import { mountCore } from "./core.js";
+
+mountSendLink(); // antes das animações, que guardam referência aos botões
 
 // A prévia do app no topo só começa a tocar quando a abertura termina (ou logo, se não houver abertura).
 const preview = document.querySelector("[data-preview]");
